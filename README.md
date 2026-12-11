@@ -30,3 +30,44 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
 pip install -r requirements.txt
+macOS / Linux (Terminal):
+
+Bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
+Running the App
+With your virtual environment activated in the folder containing the script, run:
+
+Bash
+streamlit run "Binary Segmentation for sm photobleaching traces.py"
+(Quotes are recommended because the filename contains spaces.)
+
+Typical Workflow
+Upload files: In the left sidebar under 1. Upload Trace Files, select one or more .csv, .mat, or .bin.dat files and set the AOIFITS column index if needed.
+
+Tune detection parameters: Under 3. Step Detection Parameters, configure pre-laser trimming (Start frame), Frame time (s), Allow 1-frame initial state, Threshold Mode (Raw Intensity or % of Initial Spot), Min Step SNR (default 1.5), Min Step Length (frames), and Drift Removal Window.
+
+Review & manually refine edge cases:
+
+Use Multi-Trace Grid to scan batches and mark traces to ignore on export.
+
+Switch to Single Trace to inspect individual traces, add or remove interior changepoints (in trimmed-frame coordinates), or click Reset Trace to restore automatic segmentation.
+
+Check the Active File Step Summary table below the plot to confirm backend state counts and manual_edit status.
+
+Export results: Download the summary .csv or multi-sheet .xlsx workbook at the bottom of the page.
+
+Cloud Deployment (Streamlit Community Cloud)
+Push Binary Segmentation for sm photobleaching traces.py and requirements.txt to a GitHub repository (keep raw trace files out of Git).
+
+Sign in to share.streamlit.io, click Create app, select your repository and branch, and set the main file path to Binary Segmentation for sm photobleaching traces.py.
+
+Click Deploy to share the app via a browser link.
+
+
+<ElicitationsGroup message="What would you like to do next?">
+  <Elicitation label="Create matching requirements.txt" query="Create a requirements.txt file for Binary Segmentation for sm photobleaching traces.py."/>
+  <Elicitation label="Add launch scripts for Windows & Mac" query="Create a Windows .bat launcher and macOS .sh launcher for Binary Segmentation for sm photobleaching traces.py."/>
+</ElicitationsGroup>
